@@ -1,6 +1,6 @@
 ---
 domain: Crawling, indexing and page experience
-last_reviewed: 2026-11-08
+last_reviewed: 2026-12-09
 ---
 
 # Technical SEO reference
@@ -36,6 +36,10 @@ Inspect received and rendered HTML. Google can render JavaScript, but rendering 
 ## 5. Sitemaps and robots
 
 Include the canonical URLs intended for Search and accurate modification dates. Keep a sitemap within 50,000 URLs and 50 MB uncompressed, or split it. Review crawl restrictions against the site's intended public and private areas. A sitemap does not guarantee indexing.
+
+List individual sitemap files in an index submitted to Google. Google does not support a sitemap index that references another index. An HTML sitemap can help visitors navigate, while Search Console submission requires a supported sitemap format.
+
+For intentionally removed content without a relevant replacement, return `404` or `410` and remove the URL from submitted sitemaps. Use a permanent redirect when the content has a relevant replacement. Check unexpected errors on intended live pages and distinguish true `404` responses from soft 404s. Google's guidance says known `404` URLs already crawled do not meaningfully consume crawl budget. Leave the removal response crawlable so Google can see it.
 
 ## 6. Headers and security
 
@@ -78,7 +82,9 @@ For migrations, preserve priority URL evidence, map equivalent destinations, tes
 | Optimize LCP | https://web.dev/articles/optimize-lcp | 2026-10-20 |
 | Optimize CLS | https://web.dev/articles/optimize-cls | 2026-10-20 |
 | JavaScript SEO | https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics | 2026-10-20 |
-| Sitemaps | https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap | 2026-10-20 |
+| Sitemaps | https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap | 2026-12-09 |
+| Sitemap indexes | https://developers.google.com/search/docs/crawling-indexing/sitemaps/large-sitemaps | 2026-12-09 |
+| Crawl troubleshooting | https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors | 2026-12-09 |
 | Structured data | https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data | 2026-10-20 |
 | Product variants | https://developers.google.com/search/docs/appearance/structured-data/product-variants | 2026-10-20 |
 | Faceted navigation | https://developers.google.com/crawling/docs/faceted-navigation | 2026-10-20 |
@@ -111,7 +117,11 @@ References checked 2026-11-08:
 - [Control what you share on Search](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share), page and text-level controls and the site-wide generative AI control.
 - [Documentation updates](https://developers.google.com/search/updates), dated announcements for the above changes.
 
+The [November 2026 documentation updates](https://developers.google.com/search/updates#november-2026), checked on 2026-12-09, record the November 27 additions on `404` troubleshooting and sitemap submission.
+
 ## Changelog
+
+- 2026-12-09: Clarified intentional URL removals, crawl-budget interpretation and Google's supported sitemap submissions.
 
 - 2026-11-08: Recorded Google's URL separator clarification and guidance for shared user-generated pages, with indexing and access-control limits.
 

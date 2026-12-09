@@ -259,7 +259,13 @@ def inspect_references(store, crawl, client, origin, robots, allowed_hosts, limi
 
 
 if __name__ == '__main__':
-    import resource
-    resource.setrlimit(resource.RLIMIT_AS, (768 * 1024 * 1024, 768 * 1024 * 1024))
-    resource.setrlimit(resource.RLIMIT_CPU, (15, 15))
+    memory_limit = 768 * 1024 * 1024
+    cpu_limit = 15
+    if sys.platform == 'win32':
+        from windows_job import limit_current_process
+        job_handle = limit_current_process(memory_limit, cpu_limit)
+    else:
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (memory_limit, memory_limit))
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu_limit, cpu_limit))
     print(json.dumps(inspect_binary(sys.argv[1], sys.stdin.buffer.read(10000001))))

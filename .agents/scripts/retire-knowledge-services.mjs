@@ -3,7 +3,7 @@ import path from "node:path";
 import { HOME, MARKER, run } from "./lib.mjs";
 
 // Also runs during link-only synchronization, so existing installations migrate.
-export function retireKnowledgeServices({ home = HOME, platform = process.platform, dryRun = false, execute = run, report = console.log } = {}) {
+export function retireKnowledgeServices({ home = HOME, platform = process.platform, dryRun = false, execute = run, report = console.log, getuid = () => process.getuid() } = {}) {
   const names = platform === "linux"
     ? ["seo-kit-refresh.timer", "seo-kit-refresh.service"]
     : platform === "darwin" ? ["com.seo-kit.refresh.plist"] : [];
@@ -22,7 +22,7 @@ export function retireKnowledgeServices({ home = HOME, platform = process.platfo
       execute("systemctl", ["--user", "disable", "--now", name]);
     } else {
       // bootout also returns nonzero when the job is already unloaded.
-      const domain = `gui/${process.getuid()}`;
+      const domain = `gui/${getuid()}`;
       const result = execute("launchctl", ["bootout", domain, target], { allowFailure: true });
       if (result.status !== 0) {
         const loaded = execute("launchctl", ["print", `${domain}/com.seo-kit.refresh`], { allowFailure: true });

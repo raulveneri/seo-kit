@@ -10,7 +10,7 @@ Check this table before interpreting an audit result. It shows what the tools me
 | --- | --- | --- |
 | Persistent crawling | Implemented | SQLite queue, writer lock and recovery of processing URLs. Budget, time, disk and SIGTERM tests. URL limits 100/500/unlimited. |
 | Local privacy and retention | Implemented with bounded filters | CLI HTML retention none/raw/rendered/both, credential filtering on new writes and exclusions for sensitive URL parameters. Metadata-only resume re-fetches bodies. Allowlisted sharing export, retention preview/apply and protected runs. Existing data is not scrubbed, not encryption or general anonymization. |
-| Robots and sitemaps | Implemented | Agent groups, specificity, Allow on ties, wildcards, end anchors and reserved escapes. Nested indexes, bounded gzip expansion, provenance, errors and `--max-sitemaps`. |
+| Robots and sitemaps | Implemented | Agent groups, specificity, Allow on ties, wildcards, end anchors and reserved escapes. Audit traversal of nested indexes, bounded gzip expansion, provenance, errors and `--max-sitemaps`. Google submission rules are documented in the [technical reference](../.agents/skills/seo-technical-checklist/KNOWLEDGE.md#5-sitemaps-and-robots). |
 | Parameters and exclusions | Implemented | Explicit normalization, stable repeated-value ordering, path/parameter exclusions and exclusion queue. |
 | Responses and redirects | Implemented | Status, repeated headers, HTTP chains and errors. Refresh and JavaScript candidates with evidence. External status checks respect resource/robots budgets. Unexecuted JavaScript candidates remain unconfirmed. |
 | Indexability and canonicals | Implemented | HTML/HTTP canonical conflicts, combined meta robots and X-Robots-Tag, noindex/nofollow, sitemap exclusions and optional URL Inspection. |
@@ -41,7 +41,7 @@ Use the `seo-optimization` agent and skill to find opportunities, compare propos
 
 ## Verification limits
 
-The workflows cover current Google generative impression reporting and effective inclusion settings. These require an authorized export or read-only account evidence. The CLI's Search Analytics adapter does not collect them. No new API integration or scoring criterion is implied. See the [optimization evidence reference](../.agents/skills/seo-optimization/KNOWLEDGE.md) for checked Google sources and dates.
+The workflows cover impressions, clicks and CTR from Google's dedicated generative AI performance reports, plus effective inclusion settings. Verify report availability for the property and use an authorized export or read-only account evidence. The CLI's Search Analytics adapter does not collect the dedicated reports or the inclusion setting. [Optimization evidence and source dates](../.agents/skills/seo-optimization/KNOWLEDGE.md)
 
 API suites use controlled responses, not live credentials. Check permissions, purchased quotas, real data and correspondence with GA4/GSC/Moz reports in the project that declares those accounts. Grammar tests exercise the LanguageTool contract. The kit supplies neither a server nor the project's dictionary. Missing access is never marked passed.
 
@@ -63,6 +63,8 @@ Checked 2026-10-20:
 - [CrUX](https://developer.chrome.com/docs/crux/api).
 
 ## Changelog
+
+- 2026-12-09: Documented the current generative AI report metrics and linked Google's sitemap submission requirements from the capability inventory.
 
 - 2026-10-21: Added DataForSEO MCP connection guidance, workflow routing, full-field export handling and budget/error verification. No paid request or live account test was run.
 

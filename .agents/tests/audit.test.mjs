@@ -7,7 +7,12 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../scripts/audit.py");
+const runtime = path.join(path.dirname(script), "python-runtime.mjs");
 const origin = "https://example.org";
+
+function runAudit(args) {
+  return spawnSync(process.execPath, [runtime, script, ...args], { encoding: "utf8" });
+}
 
 function site() {
   const root = mkdtempSync(path.join(tmpdir(), "seo-kit-audit-"));
@@ -20,7 +25,7 @@ function site() {
 }
 
 function run(root, more = []) {
-  const result = spawnSync("python3", [script, "--site", root, "--base-url", origin, "--format", "json", ...more], { encoding: "utf8" });
+  const result = runAudit(["--site", root, "--base-url", origin, "--format", "json", ...more]);
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);
 }
@@ -141,14 +146,14 @@ test("offline audit rejects repository destinations and inputs before overwritin
   const output = path.join(repository, "audit-review-test.json");
   assert.equal(existsSync(output), false);
   for (const [label, value] of [["output", output], ["output", repository], ["site", repository], ["evidence", path.join(repository, "package.json")], ["baseline", path.join(repository, "package.json")]]) {
-    const result = spawnSync("python3", [script, "--site", root, "--base-url", origin, `--${label}`, value], { encoding: "utf8" });
+    const result = runAudit(["--site", root, "--base-url", origin, `--${label}`, value]);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /must be outside the seo-kit repository/);
   }
   assert.equal(existsSync(output), false);
   const link = path.join(root, "linked-kit");
   symlinkSync(repository, link, process.platform === "win32" ? "junction" : "dir");
-  const result = spawnSync("python3", [script, "--site", root, "--base-url", origin, "--output", path.join(link, "audit-review-test.json")], { encoding: "utf8" });
+  const result = runAudit(["--site", root, "--base-url", origin, "--output", path.join(link, "audit-review-test.json")]);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /must be outside/);
   assert.equal(existsSync(output), false);
@@ -164,14 +169,14 @@ test("offline audit atomically exports outside the kit and preserves baseline al
   // A hard link is not used: this checks resolved symbolic aliases.
   if (process.platform !== "win32") symlinkSync(baseline, alias);
   for (const target of process.platform === "win32" ? [baseline] : [baseline, alias]) {
-    const result = spawnSync("python3", [script, "--site", root, "--base-url", origin, "--baseline", baseline, "--output", target], { encoding: "utf8" });
+    const result = runAudit(["--site", root, "--base-url", origin, "--baseline", baseline, "--output", target]);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /must not overwrite/);
     assert.equal(readFileSync(baseline, "utf8"), original);
   }
   const output = path.join(root, "report.json");
   writeFileSync(output, "Previous report\n");
-  const result = spawnSync("python3", [script, "--site", root, "--base-url", origin, "--format", "json", "--output", output], { encoding: "utf8" });
+  const result = runAudit(["--site", root, "--base-url", origin, "--format", "json", "--output", output]);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(readFileSync(output, "utf8")).pages, 2);
 });
