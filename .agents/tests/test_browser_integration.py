@@ -54,11 +54,17 @@ class ChromiumTests(unittest.TestCase):
             self.pair[1].close(); self.pair[0].stop()
 
     def test_kernel_blocks_unrouted_requests_and_retains_javascript(self):
+        for target in ('http://127.0.0.1:8765/private', 'https://example.org/'):
+            with self.subTest(target=target):
+                page = self.pair[1].new_page()
+                try:
+                    with self.assertRaises(Exception):
+                        page.goto(target, timeout=3000)
+                finally:
+                    page.close()
+
         page = self.pair[1].new_page()
         try:
-            for target in ('http://127.0.0.1:8765/private','https://example.org/'):
-                with self.assertRaises(Exception):
-                    page.goto(target,timeout=3000)
             page.set_content('<title>Works</title><script>document.title="JavaScript works"</script>')
             self.assertEqual(page.title(),'JavaScript works')
         finally: page.close()
