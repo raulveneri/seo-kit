@@ -113,11 +113,11 @@ Use `npm run setup -- --no-services` to explicitly opt out of automatic updates.
 
 ## Repository validation
 
-The [GitHub Actions workflow](../.github/workflows/validate.yml) runs `npm run validate` on Ubuntu with Node.js 22 and Python 3.12, plus isolated global-installation tests on Windows, macOS and Ubuntu for pushes to `main` and pull requests targeting `main`. It can also be started manually in the Actions tab after the workflow is on the default branch. Node dependencies use `npm ci`. Python dependencies use the hash-locked audit manifest. A final check rejects modified, deleted or newly generated adapters absent from the commit.
+The [GitHub Actions workflow](../.github/workflows/validate.yml) runs `npm run validate` on Ubuntu and Windows with Node.js 22 and Python 3.12. Isolated global-installation tests also run on macOS. The workflow runs on pushes to `main` and pull requests targeting `main`. It can also be started manually in the Actions tab after the workflow is on the default branch. Node dependencies use `npm ci`. Python dependencies use the hash-locked audit manifest. A final check rejects modified, deleted or newly generated adapters absent from the commit.
 
-The job has read-only repository permissions and requires no website credentials. It does not install user-level links, enable synchronization, crawl public websites or publish changes. The suite uses controlled API responses. It does not verify real accounts. Browser integration tests remain opt-in, and the official AMP test skips when its separately downloaded validator is absent. Use `npm run setup:audit` and `npm run test:browser` in a supported environment for those engines.
+The job has read-only repository permissions and uses controlled API responses. Both runners provision the official AMP validator. Ubuntu exercises isolated Chromium and Windows exercises the rendering fallback. For local testing, provision the AMP fixture with `npm run setup:audit -- --amp-only`. On Linux, run `npm run test:browser` to opt in to the Chromium integration suite.
 
-The result appears as `Repository validation` in GitHub. A failed result reports a problem but does not itself prohibit merging. Enforcing a required check needs a separately configured repository rule. Local validation remains `npm run validate`.
+GitHub lists `Repository validation` for Ubuntu and `Repository validation (Windows)` for Windows. Local validation uses `npm run validate`.
 
 Validation includes `npm run check:private-data`. This scans tracked files and non-ignored new files for selected credential formats, environment files, non-example email addresses and personal home paths. Known synthetic home paths are allowed only in tests. Example email domains and GitHub noreply addresses are allowed. Findings report a file, line and category without printing the matching value. This is a bounded worktree check: it does not inspect Git history, classify arbitrary personal notes or detect every secret format. Keep the existing project-identity checks too.
 
@@ -130,7 +130,7 @@ npm run setup:audit
 npm run audit:live -- --url https://example.org/ --crawl-limit 100 --database /path/to/project/audits/crawl.sqlite --format json --output /path/to/project/audits/audit-live.json
 ```
 
-`setup:audit` prepares the pinned Python dependencies from `.agents/requirements-audit.lock`, Playwright Chromium and the official AMP WASM validator under `~/.local/share/seo-kit/`. The launcher selects the managed runtime. `SEO_KIT_PYTHON` can select a project-managed interpreter.
+`setup:audit` prepares the pinned Python dependencies from `.agents/requirements-audit.lock` and the official AMP WASM validator under `~/.local/share/seo-kit/`. On Linux it also installs Playwright Chromium. The launcher selects the managed runtime. `SEO_KIT_PYTHON` can select a project-managed interpreter.
 
 The crawler accepts public HTTPS on port 443, checks robots and restricts navigation and redirects to the same origin. It blocks private and reserved addresses after DNS resolution. URLs come from the start page, internal links and sitemaps.
 
@@ -142,9 +142,9 @@ Choose `--crawl-limit 100|500|unlimited`. The default is 100 responded URLs, inc
 
 `--render auto` tries Chromium for JavaScript-dependent pages. `always` requires rendering. `never` uses received HTML. Rendering requires Linux, Playwright 1.48 or newer and supported isolation. The preferred Chromium Headless Shell uses an inherited libseccomp allowlist. A user/network namespace is the fallback. Without isolation, `auto` retains HTML and warns, while `always` fails. The kit does not change global AppArmor settings. `SEO_KIT_CHROMIUM_PATH` selects a compatible browser executable.
 
-The parent process serves authorized requests through the bounded HTTPS client. `--resource-host` permits named external image, alternate or rendering hosts, with robots and redirect checks. Browser navigation stays on the audited origin. Writes, WebSockets, WebRTC and WebTransport are blocked. `npm run test:browser` tests the real browser, direct connection blocking and HTML/DOM storage.
+The parent process serves authorized requests through the bounded HTTPS client. `--resource-host` permits named external image, alternate or rendering hosts, with robots and redirect checks. Browser navigation stays on the audited origin. Writes, WebSockets, WebRTC and WebTransport are blocked. On Linux, `npm run test:browser` tests Chromium, direct connection blocking and HTML/DOM storage. On Windows, it tests the warning, raw HTML storage and rejection of mandatory rendering.
 
-`--resource-limit` bounds image and external-target analysis. Images include bytes, format and dimensions. PDF extraction has time/memory limits and a 100-page cap. Encrypted or unextractable files remain unmeasured. `--amp-validator <local-bundle>` uses the official validator without downloading it during the crawl and records its SHA-256. axe-core records violations, incomplete checks and executed rules. Manual accessibility review is still required.
+`--resource-limit` bounds image and external-target analysis. Images include bytes, format and dimensions. Image and PDF workers use OS-enforced CPU and memory limits on Linux and Windows. PDF extraction also has a 100-page cap. Files that cannot be processed within these limits remain unmeasured. `npm run setup:audit -- --amp-only` downloads the official AMP validator independently of Chromium. `--amp-validator <local-bundle>` uses the local download during a crawl and records its SHA-256. axe-core records violations, incomplete checks and executed rules. Manual accessibility review is still required.
 
 `--max-sitemaps` bounds sitemap documents, including nested indexes and expanded gzip. Observation thresholds are configurable heuristics, not Google limits:
 

@@ -36,7 +36,7 @@ Mark each item PASS / FAIL / N-A with file:line (or the config surface) and the 
       N-A for content and service sites, do not invent a roadmap for them.
 
 ## Measurement (MUST when reporting)
-- [ ] MUST: distinguish sampled answer visibility from the impressions available in the Search Console Generative AI performance report. Verify the actual binding or authorized export, preserve dimensions and aggregation, and leave unavailable metrics unmeasured.
+- [ ] MUST: distinguish sampled answer visibility from impressions, clicks and CTR reported by Search Console's Generative AI performance report. Verify the actual binding or authorized export, preserve dimensions and aggregation, and leave unavailable metrics unmeasured.
 - [ ] MUST: when reporting a sampled mention/citation share, define the numerator, denominator, fixed prompt set and tested surface. Keep the dates and settings comparable. This is a sample statistic, not a Google ranking metric.
 - [ ] MUST: separate first-party measurable data (the project's own analytics/search-console tools,
       per its contract) from third-party estimates. If the project has no analytics wired, mark the

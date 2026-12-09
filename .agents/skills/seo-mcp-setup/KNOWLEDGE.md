@@ -1,6 +1,6 @@
 ---
 domain: SEO data connection setup
-last_reviewed: 2026-10-21
+last_reviewed: 2026-12-09
 ---
 
 # Provider setup reference
@@ -63,9 +63,10 @@ The [DataForSEO connection reference](DATAFORSEO.md#provider-integration-referen
 
 These Google-published API and integration references were checked on 2026-10-20. Choose and verify a bridge for GSC, PSI or CrUX before installing it. The kit does not list a combined Google server for those three APIs.
 
+Checked 2026-12-09: [Generative AI performance report](https://support.google.com/webmasters/answer/16984139), impressions, clicks, CTR and export coverage.
+
 Additional references checked 2026-10-21:
 
-- [Generative AI performance report](https://support.google.com/webmasters/answer/16984139): impression report and export coverage.
 - [Search generative AI control](https://support.google.com/webmasters/answer/16908024): effective inclusion and inheritance.
 - [Business Profile prerequisites](https://developers.google.com/my-business/content/prereqs) and [basic setup](https://developers.google.com/my-business/content/basic-setup): project approval, API enablement and OAuth configuration.
 - [Account discovery](https://developers.google.com/my-business/reference/accountmanagement/rest/v1/accounts/list) and [location discovery](https://developers.google.com/my-business/reference/businessinformation/rest/v1/accounts.locations/list): authorization, pagination and required location read mask.
@@ -73,6 +74,8 @@ Additional references checked 2026-10-21:
 - [Daily performance metrics](https://developers.google.com/my-business/reference/performance/rest/v1/locations/fetchMultiDailyMetricsTimeSeries): location, dates, metric selection and authorization.
 
 ## Changelog
+
+- 2026-12-09: Updated the Search Console generative report metrics in the capability references.
 
 - 2026-10-21: Added the DataForSEO provider guide and capability-specific routing for MCP setup and authorized queries.
 

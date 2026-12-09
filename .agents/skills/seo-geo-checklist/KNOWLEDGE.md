@@ -1,6 +1,6 @@
 ---
 domain: Google Search AI features
-last_reviewed: 2026-10-21
+last_reviewed: 2026-12-09
 ---
 
 # GEO and AI-search reference
@@ -9,7 +9,7 @@ Use `SKILL.md` to review a page. Keep eligibility, observed visibility and busin
 
 ## 1. Google Search eligibility
 
-For a supporting link in AI Overviews or AI Mode, a page must be indexed and eligible for a Search snippet. Also check the effective Search generative AI control in Search Console, including inherited settings. The current guide requires inclusion in these features. Do not rely only on the older AI-features page when assessing eligibility. Missing account access leaves this check unmeasured. Do not change the setting during an audit. Meeting the requirements does not guarantee appearance.
+For a supporting link in AI Overviews or AI Mode, a page must be indexed and eligible for a Search snippet. Also check the effective Search generative AI control in Search Console, including inherited settings. The current guide requires inclusion in these features. Missing account access leaves this check unmeasured. Observe the setting through read-only evidence during an audit. Meeting the requirements does not guarantee appearance.
 
 Check indexability, Googlebot access, snippet controls and internal discovery. Google describes query fan-out as a technique these features may use. Do not infer that covering a related question guarantees selection.
 
@@ -37,7 +37,7 @@ Check real authorship where relevant, accurate business details and honest publi
 
 When checking an AI answer, record the query, date, available location/session settings and observed response. Preserve the cited URL if present. A single observation describes that check, not every user's results. Keep repeated observations separate from Search Console traffic and conversions.
 
-Use the Search Console Generative AI performance report for the impressions it exposes. Keep its property/page aggregation, dimensions, reporting timezone and export limitations. An absent report does not establish zero visibility. Do not infer AI clicks, CTR or conversions from impression counts or assume the kit's Search Analytics adapter exposes this report. Use an authorized export when needed.
+Use the applicable Search Console Generative AI performance report for documented impressions, clicks and CTR. Keep its property/page aggregation, dimensions, reporting timezone and export limitations. Mark unavailable metrics unmeasured and use an authorized export when needed. See the [Google data workflow](../google-data/SKILL.md#generative-report-limits) for binding limits and the gradual rollout of AI query groups and impression share in Insights.
 
 Google's spam policies also apply to attempts to manipulate generative AI responses. Do not recommend hidden instructions, artificial mentions or mass pages for query variations as a shortcut.
 
@@ -51,19 +51,21 @@ The CLI's `geo.review` group uses four kit-defined items: `access` (Googlebot, s
 
 | Reference | URL | Last checked |
 | --- | --- | --- |
-| AI features and your website | https://developers.google.com/search/docs/appearance/ai-features | 2026-10-20 |
+| AI optimization guide | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide | 2026-12-09 |
+| Generative AI performance report | https://support.google.com/webmasters/answer/16984139 | 2026-12-09 |
+| December AI reporting announcement | https://developers.google.com/search/blog/2026/12/search-generative-ai-insights | 2026-12-09 |
 | Google common crawlers | https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers | 2026-10-20 |
 
 Additional references checked 2026-10-21:
 
 | Reference | URL | Scope |
 | --- | --- | --- |
-| AI optimization guide | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide | Current eligibility and unsupported tactics, page updated 2026-07-10 |
 | Search generative AI control | https://support.google.com/webmasters/answer/16908024 | Inclusion, inheritance and training distinction, worldwide rollout noted 2026-08-31 |
-| Generative AI performance report | https://support.google.com/webmasters/answer/16984139 | Impressions, aggregation and exports, worldwide rollout noted 2026-08-31 |
 | Spam policies | https://developers.google.com/search/docs/essentials/spam-policies | Manipulation of generative responses, page updated 2026-08-28 |
 
 ## Changelog
+
+- 2026-12-09: Updated the generative performance metrics and linked the consolidated AI optimization guide.
 
 - 2026-10-21: Added item-level scored review criteria with explicit evidence and applicability limits.
 

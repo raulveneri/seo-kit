@@ -1,7 +1,5 @@
 """Real Chromium integration: no mocked browser and no remote requests."""
-import json
 import os
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -13,6 +11,35 @@ from live_http import Response
 from robots_policy import RobotsPolicy
 from crawl_store import CrawlStore
 from test_crawl_store import options, ORIGIN
+
+
+class WindowsRenderingTests(unittest.TestCase):
+    def test_required_rendering_refuses_to_launch_without_network_isolation(self):
+        with self.assertRaisesRegex(ValueError, 'requires Linux .* isolation'):
+            get_browser('always')
+
+    def test_auto_rendering_reports_unavailable_isolation(self):
+        browser, warning = get_browser('auto')
+        self.assertIsNone(browser)
+        self.assertIn('Rendering skipped', warning)
+        self.assertEqual(get_browser('never'), (None, None))
+
+    def test_auto_audit_persists_raw_html_without_rendering(self):
+        from test_crawl_store import FixtureClient, html
+
+        with tempfile.TemporaryDirectory() as directory:
+            database = str(Path(directory) / 'crawl.sqlite')
+            client = FixtureClient({ORIGIN + '/': (200, html('Raw fixture'))})
+            report = run_live(options(database, render='auto'), client)
+            self.assertTrue(report['crawl_complete'])
+            self.assertTrue(any('Rendering skipped' in warning for warning in report['warnings']))
+            store = CrawlStore(database)
+            try:
+                page = store.db.execute('SELECT raw_html, rendered_html FROM pages').fetchone()
+                self.assertIn(b'Raw fixture', page['raw_html'])
+                self.assertIsNone(page['rendered_html'])
+            finally:
+                store.close()
 
 
 @unittest.skipUnless(os.environ.get('SEO_KIT_TEST_BROWSER') == '1', 'opt-in real Chromium suite. Run npm run test:browser')
@@ -85,4 +112,10 @@ class ChromiumTests(unittest.TestCase):
             finally: store.close()
 
 
-if __name__=='__main__': unittest.main()
+def load_tests(loader, tests, pattern):
+    test_case = WindowsRenderingTests if sys.platform == 'win32' else ChromiumTests
+    return loader.loadTestsFromTestCase(test_case)
+
+
+if __name__ == '__main__':
+    unittest.main()
