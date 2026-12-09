@@ -29,7 +29,7 @@ class ScheduleTests(unittest.TestCase):
             self.assertNotIn('shell', process.call_args.kwargs)
             self.assertEqual(process.call_args.kwargs['timeout'], 10)
             self.assertEqual(event['exit_code'], 0)
-            self.assertTrue(Path(event['report']).parent == Path(directory))
+            self.assertTrue(Path(event['report']).parent.samefile(directory))
 
     def test_timeout_emits_machine_readable_failure(self):
         with tempfile.TemporaryDirectory() as directory:
