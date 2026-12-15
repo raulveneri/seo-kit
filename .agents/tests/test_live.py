@@ -71,6 +71,18 @@ class LiveAuditTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 public_address("example.org")
 
+    def test_dns_prefers_public_ipv4_and_supports_ipv6_only(self):
+        ipv4 = (None, None, None, None, ("34.117.59.81", 443))
+        ipv6 = (None, None, None, None, ("2607:f8b0:4005:805::200e", 443))
+        private = (None, None, None, None, ("::1", 443))
+        with patch("live_http.socket.getaddrinfo", return_value=[ipv6, ipv4]):
+            self.assertEqual(public_address("example.org"), ipv4[4][0])
+        with patch("live_http.socket.getaddrinfo", return_value=[ipv6]):
+            self.assertEqual(public_address("example.org"), ipv6[4][0])
+        with patch("live_http.socket.getaddrinfo", return_value=[ipv4, private]):
+            with self.assertRaisesRegex(ValueError, "only to public addresses"):
+                public_address("example.org")
+
     def test_redirect_cannot_leave_origin(self):
         class RedirectResponse:
             status = 302
