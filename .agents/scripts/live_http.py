@@ -25,7 +25,8 @@ def public_address(host):
     addresses = {item[4][0] for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)}
     if not addresses or any(not ipaddress.ip_address(address).is_global for address in addresses):
         raise ValueError("target DNS must resolve only to public addresses")
-    return sorted(addresses)[0]
+    # Keep dual-stack hosts reachable on runners that have no IPv6 route.
+    return min(addresses, key=lambda address: (':' in address, address))
 
 
 class PinnedHTTPSConnection(http.client.HTTPSConnection):
