@@ -163,20 +163,29 @@ class AdvancedTests(unittest.TestCase):
         finally:
             store.close()
 
-    @unittest.skipUnless(sys.platform == 'linux','signal fixture uses POSIX')
-    def test_sigterm_releases_database_and_resume_recovers_processing_url(self):
+    def test_interruption_releases_database_and_resume_recovers_processing_url(self):
         program = '''import os, signal, sys
 sys.path[:0] = ['.agents/scripts', '.agents/tests']
 from test_crawl_store import FixtureClient, options, html, ORIGIN
 from live_audit import run_live
 class Interrupted(FixtureClient):
  def fetch(self,url,**kwargs):
-  if '/about/' in url: os.kill(os.getpid(),signal.SIGTERM)
+  if '/about/' in url:
+   if sys.platform == 'win32': os._exit(73)
+   os.kill(os.getpid(),signal.SIGTERM)
   return super().fetch(url,**kwargs)
 run_live(options(sys.argv[1]),Interrupted({ORIGIN+'/':(200,html('Home'))}))
 '''
         process = subprocess.run([sys.executable,'-c',program,self.database],capture_output=True,text=True)
-        self.assertEqual(process.returncode,-signal.SIGTERM,process.stderr)
+        expected = 73 if sys.platform == 'win32' else -signal.SIGTERM
+        self.assertEqual(process.returncode, expected, process.stderr)
+        store = CrawlStore(self.database)
+        try:
+            row = store.db.execute("SELECT state FROM queue WHERE url=?", (ORIGIN + '/about/?a=1&b=2',)).fetchone()
+            self.assertIsNotNone(row)
+            self.assertEqual(row['state'], 'processing')
+        finally:
+            store.close()
         report = run_live(options(self.database,resume=True),FixtureClient({ORIGIN+'/':(200,html('Home')),ORIGIN+'/about/?a=1&b=2':(200,html('About'))}))
         self.assertTrue(report['crawl_complete'])
         self.assertEqual(report['crawl_id'],1)
@@ -255,8 +264,11 @@ run_live(options(sys.argv[1]),Interrupted({ORIGIN+'/':(200,html('Home'))}))
         finally: store.close()
 
     def test_official_amp_validator_accepts_valid_and_rejects_invalid_markup(self):
-        validator=Path.home()/'.local/share/seo-kit/amp-validator-wasm.js'
-        if not validator.is_file(): self.skipTest('run npm run setup:audit to install the official offline AMP validator')
+        configured = os.environ.get('SEO_KIT_TEST_AMP_VALIDATOR')
+        validator = Path(configured) if configured else Path.home()/'.local/share/seo-kit/amp-validator-wasm.js'
+        if not configured and not validator.is_file():
+            self.skipTest('run npm run setup:audit -- --amp-only to install the official offline AMP validator')
+        self.assertTrue(validator.is_file(), f'AMP validator missing: {validator}')
         animation='-amp-start 8s steps(1,end) 0s 1 normal both'
         css='body{'+''.join(prefix+'animation:'+animation+';' for prefix in ['-webkit-','-moz-','-ms-',''])[:-1]+'}'
         css+=''.join('@'+prefix+'keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}' for prefix in ['-webkit-','-moz-','-ms-','-o-',''])

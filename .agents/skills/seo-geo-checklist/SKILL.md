@@ -28,7 +28,7 @@ GEO (Generative Engine Optimization) helps you prepare content for citation in A
 
 ## Measurement
 
-- [ ] Use the Search Console Generative AI performance report or an authorized export for the impressions it exposes. Preserve dates, dimensions and aggregation. Do not infer clicks, CTR or conversions, treat an absent report as zero, or assume the kit's Search Analytics adapter exposes this dataset.
+- [ ] Use the applicable Search Console Generative AI performance report or an authorized export for reported impressions, clicks and CTR. Preserve dates, dimensions and aggregation. Mark unavailable metrics unmeasured and verify the binding for this report separately from Search Analytics. Use the declared analytics source for conversion evidence.
 - [ ] Check the current Google guidance before recommending an AI-specific tactic. Do not recommend artificial mentions, hidden instructions or scaled low-value query-variation pages to manipulate generative answers.
 
 ## Reviewed scoring evidence
@@ -47,7 +47,7 @@ Honor the **host project's own bindings** from its `AGENTS.md`: where `/llms.txt
 Read the sibling `KNOWLEDGE.md` for Google eligibility, crawler access, published files and observation limits.
 
 ---
-Sources: Google *AI features and your website* <https://developers.google.com/search/docs/appearance/ai-features>.
+Source: [Google's guide to optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
 ## Save deliverables
 

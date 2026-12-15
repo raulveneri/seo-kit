@@ -47,7 +47,7 @@ Use only project-declared sources. Every evidence entry needs a traceable `sourc
 
 These are the CLI's existing field thresholds. Retain source, date and collection period for every measurement. A lab score is not a field record. Connect missing sources with [seo-mcp-setup](../.agents/skills/seo-mcp-setup/SKILL.md), and consult [USAGE.md](USAGE.md#data-connections) for API flags.
 
-For AI visibility, review an authorized export of the [Generative AI performance report](https://support.google.com/webmasters/answer/16984139) and read-only evidence of the [Search generative AI control](https://support.google.com/webmasters/answer/16908024). These Google references were checked 2026-10-21. The existing CLI does not collect either surface. Preserve impression aggregation and report limits. Do not infer AI clicks or conversions. Missing access stays unmeasured, and a review does not authorize account changes. Use the [optimization evidence reference](../.agents/skills/seo-optimization/KNOWLEDGE.md) to check feature availability and official rollout dates before interpreting traffic changes.
+For AI visibility, review an authorized export of the Generative AI performance report and read-only evidence of the Search generative AI control. Record reported impressions, clicks and CTR with the report scope, aggregation and export limits. Use the declared analytics source for conversion evidence. The existing CLI does not collect the dedicated report or the inclusion setting. Mark missing access unmeasured. Use the optimization evidence reference to check feature availability and official rollout dates before interpreting traffic changes. [Generative AI performance report](https://support.google.com/webmasters/answer/16984139) · [Search generative AI control](https://support.google.com/webmasters/answer/16908024) · [Optimization evidence](../.agents/skills/seo-optimization/KNOWLEDGE.md)
 
 Live HTTP checks pass only when the crawl completes within its limits. `--crux` can supply origin field p75. `--gsc-property` can supply indexing results when all crawled pages have usable inspections. Origin data does not describe every URL. Google's inspection reflects the indexed version. Backlink CSV counts stay unmeasured for quality until reviewed. Explicit `--evidence` overrides automatic results and must justify that override.
 
@@ -97,6 +97,8 @@ Compare checks measured in both reports. Failures are matched by criterion and l
 For URL-level crawl comparisons, run `npm run audit:query -- compare --before <old-db> --after <new-db> --format json`. Use `--url-map <json-file>` for migrations. Check `scope_comparable` before interpreting additions and removals: incomplete crawls, different budgets or missing cross-origin maps can reflect scope rather than site changes.
 
 ## Changelog
+
+- 2026-12-09: Updated the manual generative AI report review for reported impressions, clicks and CTR.
 
 - 2026-10-21: Added scoring-version-2 item-level review and reporting. Numerical comparisons require matching rubrics and measurement sets.
 

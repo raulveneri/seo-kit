@@ -21,7 +21,7 @@ Read the current project's `AGENTS.md` and its declared analytics/tooling contra
 | Question | Source |
 |---|---|
 | Queries/pages already receiving impressions, clicks, CTR and average position | Google Search Console performance |
-| Impressions in Google AI Overviews and AI Mode | Search Console Generative AI performance report or an authorized export. Verify actual binding coverage |
+| Impressions, clicks and CTR in AI Overviews, AI Mode or Discover generative features | Applicable Search Console Generative AI performance report or authorized export. Verify actual property and binding coverage |
 | Effective inclusion in Search generative AI features | Read-only Search Console settings evidence, including parent-property inheritance, not established by a crawl |
 | Indexing status, declared vs Google-selected canonical and sitemap state | Search Console URL Inspection / Sitemaps |
 | Sessions, landing pages, channels and events | GA4 |
@@ -50,9 +50,11 @@ Read the current project's `AGENTS.md` and its declared analytics/tooling contra
 
 ## Generative report limits
 
-The [Generative AI performance report](https://support.google.com/webmasters/answer/16984139) documents impressions with page, country, date and device dimensions. Preserve reporting timezone, property/page aggregation and export limitations. An absent report is not proof of zero visibility. Do not derive AI clicks, CTR, positions or conversions from these impressions. A bridge exposing Search Analytics does not automatically expose this report. Request an authorized export when needed. The existing CLI adapter does not collect it.
+Google added clicks and CTR alongside impressions to the Search and Discover generative AI performance reports on 2026-12-01. In the Search report, retain the property, period, page/country/date/device dimensions, Pacific Time and property or page aggregation as applicable. Preserve export limits, including unavailable values that download as zeros. Mark an absent report or unavailable metric unmeasured. Use the reported metrics and obtain conversion evidence from the declared analytics source. Verify the binding for this report separately from Search Analytics. The existing CLI adapter does not collect it. Request an authorized export when needed. [Search report help](https://support.google.com/webmasters/answer/16984139)
 
-The [Search generative AI control](https://support.google.com/webmasters/answer/16908024) has effective and inherited property choices. Observe them only through authorized evidence and keep account changes outside this read-only workflow. These references were checked 2026-10-21. Google notes worldwide availability from 2026-08-31.
+In Search Console Insights, Google is gradually rolling out groups of similar AI queries and impression share to a subset of properties. Impression share is the percentage of generative Search responses within a group that link to the property. Google displays it in 20-point bands for groups with more than 100 impressions. Record the reported band and property coverage. [December reporting announcement](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights)
+
+The [Search generative AI control](https://support.google.com/webmasters/answer/16908024) has effective and inherited property choices. Observe them through authorized read-only evidence. Google notes worldwide availability from 2026-08-31. The generative reporting and control references were checked on 2026-12-09.
 
 ## Failure handling
 

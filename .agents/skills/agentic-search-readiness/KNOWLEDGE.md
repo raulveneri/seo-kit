@@ -1,6 +1,6 @@
 ---
 domain: Agentic search readiness (distribution, agent surface, measurement)
-last_reviewed: 2026-10-21
+last_reviewed: 2026-12-09
 ---
 
 # Agentic search readiness
@@ -33,7 +33,7 @@ Choose channels the project can maintain. Define a useful contribution, responsi
 
 ### 2.5 AI share of voice
 
-Measure the share of sampled answers that mention or cite the brand over a fixed prompt set and engine list. Record prompts, dates, engine configuration, geography where available and observed answers. Repeat under comparable conditions and describe sample limits. Keep this measure separate from rankings, referral traffic, conversions and the impressions available in the Search Console Generative AI performance report. Check the actual report or an authorized export. Do not assume a connected Search Analytics API provides the same dataset.
+Measure the share of sampled answers that mention or cite the brand over a fixed prompt set and engine list. Record prompts, dates, engine configuration, geography where available and observed answers. Repeat under comparable conditions and describe sample limits. Record Search Console generative impressions, clicks and CTR from the actual report or an authorized export. Track rankings, referral traffic and conversions using their respective sources. Verify the binding for the generative report separately from Search Analytics.
 
 ### 2.6 Answer-first content
 
@@ -90,9 +90,11 @@ Additional references checked 2026-10-21:
 | Reference | URL | Scope |
 | --- | --- | --- |
 | Search generative AI control | https://support.google.com/webmasters/answer/16908024 | Effective and inherited property choices |
-| Generative AI performance report | https://support.google.com/webmasters/answer/16984139 | First-party impression reporting and access limits |
+| Generative AI performance report | https://support.google.com/webmasters/answer/16984139 | Impressions, clicks, CTR and access limits, checked 2026-12-09 |
 
 ## Changelog
+
+- 2026-12-09: Updated the documented Search Console generative metrics used alongside sampled answer observations.
 
 - 2026-10-21: Added effective inclusion settings and separated sampled observations from generative impression reporting.
 

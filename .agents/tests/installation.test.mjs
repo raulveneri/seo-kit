@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -344,14 +344,15 @@ test("foreign skill files and malformed discovery blocks are never overwritten",
   assert.throws(() => getBlock(`${END}\n${START}`), /Malformed/);
 });
 
-test("legacy directory links cannot redirect installer writes into another checkout", { skip: process.platform === "win32" }, (t) => {
+test("legacy directory links cannot redirect installer writes into another checkout", (t) => {
   const directory = temporary(t);
   const paths = platformPaths({ home: directory, env: {} });
   mkdirSync(path.dirname(paths.sharedSkills), { recursive: true });
   const foreign = path.join(directory, "foreign");
   mkdirSync(foreign);
-  symlinkSync(foreign, paths.sharedSkills, "dir");
+  symlinkSync(foreign, paths.sharedSkills, process.platform === "win32" ? "junction" : "dir");
   assert.throws(() => planIntegrations(root, paths), /symlink/);
+  assert.deepEqual(readdirSync(foreign), []);
   assert.deepEqual(checkInstallation(installation({ home: directory, env: {} }), null), ["SEO Kit is not installed globally. Run npm run setup"]);
 });
 

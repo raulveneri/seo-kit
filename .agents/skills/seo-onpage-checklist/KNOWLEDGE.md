@@ -1,6 +1,6 @@
 ---
 domain: On-page content and metadata
-last_reviewed: 2026-10-21
+last_reviewed: 2026-12-09
 ---
 
 # On-page and semantic SEO reference
@@ -51,7 +51,7 @@ Google stopped showing FAQ rich results on May 7, 2026 and removed the feature d
 
 ## 8. Changes and follow-up
 
-For search changes after an update, first check that the rollout has finished. Google recommends waiting at least a full week after completion before comparing performance. Inspect affected pages and search types. Avoid attributing a change to one cause without supporting evidence. Useful improvements may take time to appear in Search.
+For search changes after a core update, first check that the rollout has finished. Google recommends waiting at least a full week after completion, then comparing that post-rollout week with the week before the rollout began. Inspect affected pages, queries and search types in Search Console. Use project evidence to assess possible causes. Useful improvements may take time to appear in Search.
 
 Review AI-generated content and metadata before publication. Producing many pages without added value can violate Google's scaled-content-abuse policy. The October 1, 2026 revision of Google's AI-content guidance points to rater criteria for low effort, originality and added value. Rater scores do not directly set rankings. Require a concrete contribution beyond a rephrased result set before expanding a template or a service/location matrix.
 
@@ -74,9 +74,9 @@ Use the checklist's local, ecommerce, international and migration blocks only wh
 | Snippets | https://developers.google.com/search/docs/appearance/snippet | 2026-10-20 |
 | Link best practices | https://developers.google.com/search/docs/crawling-indexing/links-crawlable | 2026-10-20 |
 | Spam policies | https://developers.google.com/search/docs/essentials/spam-policies | 2026-10-20 |
-| AI features | https://developers.google.com/search/docs/appearance/ai-features | 2026-10-20 |
+| AI optimization guide | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide | 2026-12-09 |
 | Review snippets | https://developers.google.com/search/docs/appearance/structured-data/review-snippet | 2026-10-20 |
-| Core updates | https://developers.google.com/search/docs/appearance/core-updates | 2026-10-20 |
+| Core updates | https://developers.google.com/search/docs/ranking/core-updates | 2026-12-09 |
 | Ecommerce | https://developers.google.com/search/docs/specialty/ecommerce | 2026-10-20 |
 | Multilingual sites | https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites | 2026-10-20 |
 | Local business information | https://support.google.com/business/answer/7091 | 2026-10-20 |
@@ -88,7 +88,6 @@ Additional references checked 2026-10-21:
 | --- | --- | --- |
 | Documentation updates | https://developers.google.com/search/updates | FAQ retirement: 2026-05-08 notice, 2026-06-15 removal, AI-content revision: 2026-10-01 |
 | Using generative AI content | https://developers.google.com/search/docs/fundamentals/using-gen-ai-content | Added value, review and rater limitations, page updated 2026-10-01 |
-| Core updates | https://developers.google.com/search/docs/appearance/core-updates | Rollout completion and comparison timing |
 
 Additional content-review references checked 2026-10-21:
 
@@ -98,6 +97,8 @@ Additional content-review references checked 2026-10-21:
 - [Title links](https://developers.google.com/search/docs/appearance/title-link) and [snippets](https://developers.google.com/search/docs/appearance/snippet), no fixed character limits.
 
 ## Changelog
+
+- 2026-12-09: Updated the core update comparison windows and linked the current generative AI guidance.
 
 - 2026-10-21: Added page-type content criteria and granular reviewed evidence. Corrected universal heading, metadata and URL claims in the operational checklist.
 
